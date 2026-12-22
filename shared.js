@@ -1,4 +1,4 @@
-// Shared navigation toggle & data constants for Group 4 DA Site
+// Shared navigation toggle, parallax depth engine & data constants
 document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.querySelector(".nav-links");
@@ -7,6 +7,52 @@ document.addEventListener("DOMContentLoaded", () => {
       const isOpen = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(isOpen));
     });
+  }
+
+  // Smooth scroll + pointer 2.5D parallax (respects reduced motion)
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heroBg = document.querySelector(".parallax-bg");
+  const heroCopy = document.querySelector(".hero-center");
+  const bannerImg = document.querySelector(".parallax-banner-img");
+
+  if (!reduceMotion && (heroBg || bannerImg)) {
+    let mouseX = 0, mouseY = 0, ticking = false;
+
+    const applyParallax = () => {
+      const y = window.scrollY || 0;
+      if (heroBg) {
+        const shiftY = Math.min(y * 0.28, 180);
+        heroBg.style.transform = `translate3d(${mouseX * -14}px, ${shiftY + mouseY * -10}px, 0) scale(1.06)`;
+      }
+      if (heroCopy) {
+        const copyShift = Math.min(y * 0.14, 90);
+        const fade = Math.max(1 - y / 520, 0.15);
+        heroCopy.style.transform = `translate3d(${mouseX * 6}px, ${copyShift + mouseY * 4}px, 0)`;
+        heroCopy.style.opacity = String(fade);
+      }
+      if (bannerImg) {
+        const rect = bannerImg.parentElement.getBoundingClientRect();
+        const prog = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+        const shift = (prog - 0.5) * 44;
+        bannerImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+      }
+      ticking = false;
+    };
+
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(applyParallax);
+      }
+    };
+
+    window.addEventListener("scroll", requestTick, { passive: true });
+    window.addEventListener("pointermove", (e) => {
+      mouseX = (e.clientX / window.innerWidth) - 0.5;
+      mouseY = (e.clientY / window.innerHeight) - 0.5;
+      requestTick();
+    }, { passive: true });
+    applyParallax();
   }
 });
 

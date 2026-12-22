@@ -320,66 +320,150 @@ p {
    Hero (Overview Page)
    ========================================================================== */
 .hero {
+  position: relative;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   background: var(--berry);
   border-bottom: 1px solid oklch(0.34 0.10 344);
-  padding: 64px 0 56px;
+  padding: 88px 0 72px;
+}
+
+.parallax-bg {
+  position: absolute;
+  inset: -8% 0 -8% 0;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: translate3d(0, 0, 0) scale(1.04);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      oklch(0.18 0.08 338 / 0.52) 0%,
+      oklch(0.24 0.11 344 / 0.56) 44%,
+      oklch(0.19 0.09 340 / 0.72) 100%);
+  pointer-events: none;
+}
+
+.hero-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  will-change: transform, opacity;
 }
 
 .hero h1 {
-  color: oklch(0.99 0.005 352);
+  color: oklch(0.995 0.004 352);
+  font-size: clamp(2.85rem, 6.2vw, 5.2rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 24px oklch(0.12 0.06 335 / 0.45);
 }
 
 .hero .hero-lead {
-  color: oklch(0.90 0.028 352);
+  margin: 22px auto 0;
+  max-width: 50ch;
+  color: oklch(0.96 0.015 352);
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  line-height: 1.55;
+  text-shadow: 0 1px 14px oklch(0.12 0.06 335 / 0.55);
+}
+
+.hero .hero-actions {
+  margin-top: 32px;
+  justify-content: center;
 }
 
 .hero .btn-primary {
-  background: oklch(0.62 0.22 354);
+  background: oklch(0.60 0.22 354);
   color: oklch(0.995 0 0);
+  padding: 13px 24px;
+  font-size: 14.5px;
 }
 
 .hero .btn-primary:hover {
-  background: oklch(0.68 0.21 354);
+  background: oklch(0.67 0.21 354);
   color: oklch(0.995 0 0);
 }
 
 .hero .btn-secondary {
-  background: transparent;
-  color: oklch(0.99 0.005 352);
-  border-color: oklch(0.78 0.08 352);
+  background: oklch(0.20 0.07 342 / 0.55);
+  color: oklch(0.995 0.005 352);
+  border-color: oklch(0.86 0.06 352 / 0.6);
+  padding: 13px 24px;
+  font-size: 14.5px;
 }
 
 .hero .btn-secondary:hover {
-  background: oklch(0.34 0.11 344);
+  background: oklch(0.30 0.10 344 / 0.78);
+  color: oklch(0.995 0.005 352);
+}
+
+/* Resort Editorial Banner (Pricing page) */
+.photo-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  min-height: 290px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--berry);
+}
+
+.photo-banner img {
+  position: absolute;
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 52%;
+  will-change: transform;
+}
+
+.photo-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, oklch(0.16 0.07 340 / 0.82) 0%, oklch(0.16 0.07 340 / 0.18) 65%, transparent 100%);
+}
+
+.photo-banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 28px 32px;
   color: oklch(0.99 0.005 352);
+  max-width: 60ch;
 }
 
-.hero .hero-ledger {
-  background: oklch(0.21 0.08 342);
-  border-color: oklch(0.38 0.11 346);
-}
-
-.hero .ledger-head {
-  background: oklch(0.30 0.11 346);
-  border-bottom-color: oklch(0.38 0.11 346);
-  color: oklch(0.99 0.005 352);
-}
-
-.hero .ledger-row {
-  border-bottom-color: oklch(0.33 0.09 344);
-}
-
-.hero .ledger-label {
-  color: oklch(0.84 0.035 352);
-}
-
-.hero .ledger-val {
-  color: oklch(0.99 0.005 352);
-}
-
-.hero .tag-teal {
-  background: oklch(0.60 0.22 354);
+.photo-banner-content h3 {
   color: oklch(0.995 0 0);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.photo-banner-content p {
+  margin-top: 8px;
+  color: oklch(0.93 0.02 352);
+  font-size: 14.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-bg,
+  .hero-center,
+  .photo-banner img {
+    transform: none !important;
+  }
 }
 
 .hero-grid {
