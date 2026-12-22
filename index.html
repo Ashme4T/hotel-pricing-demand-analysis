@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Pricing &amp; Demand Analysis — Group 4, IIM Rohtak</title>
+  <meta name="description" content="Multi-page revenue management analysis of two Portuguese hotels across 119,208 bookings (July 2015 – August 2017). Data Analytics, Group 4, IIM Rohtak." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G4</span>
+        <span class="brand-text">
+          <span class="brand-title">Hotel Pricing &amp; Demand</span>
+          <span class="brand-sub">Group 4 · IIM Rohtak · DA Term II</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="pricing.html">Pricing &amp; Seasonality</a></li>
+        <li><a href="cancellations.html">Cancellations &amp; Channels</a></li>
+        <li><a href="simulator.html">Price Simulator</a></li>
+        <li><a href="team.html">Team &amp; Report</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Hotel Pricing &amp; Demand Analysis</h1>
+          <p class="hero-lead">
+            A data-driven approach to revenue management across two Portuguese hotels — a City Hotel in Lisbon and a Resort Hotel in the Algarve — built from 119,208 booking records spanning July 2015 to August 2017.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="pricing.html">Explore Pricing &amp; Seasonality</a>
+            <a class="btn btn-secondary" href="simulator.html">Open 2016 Price Simulator</a>
+          </div>
+        </div>
+
+        <aside class="hero-ledger" aria-label="Project scope summary">
+          <div class="ledger-head">
+            <span>Project Ledger</span>
+            <span class="tag tag-teal">Section A · Group 4</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Properties</span>
+            <span class="ledger-val">City (Lisbon) &amp; Resort (Algarve)</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Dataset Window</span>
+            <span class="ledger-val tabular">Jul 2015 – Aug 2017</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Total Records</span>
+            <span class="ledger-val tabular">119,208 bookings</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Faculty Mentor</span>
+            <span class="ledger-val">Dr. Ayushi Agarwal</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Course</span>
+            <span class="ledger-val">Data Analytics · Term II</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Portfolio KPIs at a Glance</h2>
+            <p>Toggle between the combined portfolio and each individual property.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Filter KPIs by hotel">
+            <button type="button" class="active" data-filter="all">Both Hotels</button>
+            <button type="button" data-filter="city">City · Lisbon</button>
+            <button type="button" data-filter="resort">Resort · Algarve</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="kpiStrip">
+          <div class="kpi-cell">
+            <div class="kpi-name" id="k1Name">Estimated Revenue</div>
+            <div class="kpi-num" id="k1Val">€25.99M</div>
+            <div class="kpi-note" id="k1Note">July 2015 – August 2017</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-name">Average Daily Rate (ADR)</div>
+            <div class="kpi-num" id="k2Val">€102</div>
+            <div class="kpi-note" id="k2Note">City €107 · Resort €97</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-name">Cancellation Rate</div>
+            <div class="kpi-num" id="k3Val">37.1%</div>
+            <div class="kpi-note" id="k3Note">44,198 cancelled · 75,010 confirmed</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-name" id="k4Name">Total Bookings</div>
+            <div class="kpi-num" id="k4Val">119,208</div>
+            <div class="kpi-note" id="k4Note">Lisbon &amp; Algarve portfolio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Bookings Alone Overstate Demand</h2>
+          <p>More than one in three bookings never converts into a completed stay.</p>
+        </div>
+        <div class="grid-asym">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Confirmed vs. Cancelled Bookings</h3>
+              <span class="panel-sub tabular">119,208 total bookings</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="overviewFunnelChart"></canvas>
+            </div>
+          </div>
+
+          <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
+            <div>
+              <h3>City vs. Resort Priority</h3>
+              <p style="margin-top:10px; font-size:14.5px;">
+                The two hotels behave like completely different businesses. City Hotel earns €10 more per night but loses 41.8% of bookings to cancellations. Resort Hotel commands shorter volatility on cancellations (27.8%) and longer stays (4.1 nights), yet faces massive seasonal price swings.
+              </p>
+            </div>
+            <div class="callout">
+              <strong>Core managerial takeaway:</strong> Do not apply one pricing or deposit policy across both properties. Each hotel requires its own seasonal calendar and risk control.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Explore the Analysis</h2>
+          <p>Every chapter lives on its own dedicated page for clear managerial review.</p>
+        </div>
+        <div class="route-list">
+          <a class="route-item" href="pricing.html">
+            <h3>Pricing &amp; Seasonality</h3>
+            <p>ADR spread (€50–€174 Resort vs. €85–€122 City), August peak at €146, side-by-side property gaps, and seasonal pricing calendars.</p>
+            <span class="route-arrow">Open page →</span>
+          </a>
+          <a class="route-item" href="cancellations.html">
+            <h3>Cancellations &amp; Channels</h3>
+            <p>Why 67.7% of bookings made &gt;1 year ahead cancel, how ~82% reliance on intermediaries drives risk, and the 17.5% direct-booking advantage.</p>
+            <span class="route-arrow">Open page →</span>
+          </a>
+          <a class="route-item" href="simulator.html">
+            <h3>2016 Price Simulator</h3>
+            <p>Interactive sensitivity model comparing uniform +10% price shifts (+1.2% est. revenue) against Excel Solver seasonal pricing (+2.3% est. revenue).</p>
+            <span class="route-arrow">Open page →</span>
+          </a>
+          <a class="route-item" href="team.html">
+            <h3>Team &amp; Report</h3>
+            <p>Group 4 members and roll numbers, three-pillar strategic action plan, model limitations, and methodology notes.</p>
+            <span class="route-arrow">Open page →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Group 4</strong> · Data Analytics Term II · IIM Rohtak · Guided by Dr. Ayushi Agarwal</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="pricing.html">Pricing</a>
+        <a href="cancellations.html">Cancellations</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    // KPI toggle interaction
+    const buttons = document.querySelectorAll(".segmented button");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const key = btn.dataset.filter;
+        const d = window.HOTEL_DATA[key];
+        document.getElementById("k1Name").textContent = key === "all" ? "Estimated Revenue" : "Revenue Profile";
+        document.getElementById("k1Val").textContent = d.revenue;
+        document.getElementById("k1Note").textContent = d.noteRev;
+        document.getElementById("k2Val").textContent = d.adr;
+        document.getElementById("k2Note").textContent = d.noteAdr;
+        document.getElementById("k3Val").textContent = d.cancelRate;
+        document.getElementById("k3Note").textContent = d.noteCancel;
+        document.getElementById("k4Name").textContent = key === "all" ? "Total Bookings" : "Average Stay";
+        document.getElementById("k4Val").textContent = d.bookings;
+        document.getElementById("k4Note").textContent = d.noteBookings;
+      });
+    });
+
+    // Overview booking status chart
+    new Chart(document.getElementById("overviewFunnelChart"), {
+      type: "bar",
+      data: {
+        labels: ["Total Bookings", "Confirmed Stays", "Cancelled Bookings"],
+        datasets: [{
+          label: "Bookings",
+          data: [119208, 75010, 44198],
+          backgroundColor: ["#D1247A", "#1E7F62", "#F25764"],
+          borderRadius: 6,
+          barPercentage: 0.56
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.raw.toLocaleString()} bookings (${((ctx.raw / 119208) * 100).toFixed(1)}%)`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: "rgba(30,45,60,0.08)" },
+            ticks: { callback: (v) => v >= 1000 ? (v / 1000) + "k" : v }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

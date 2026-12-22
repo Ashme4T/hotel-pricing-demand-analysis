@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price Optimizer Simulator — Hotel Pricing &amp; Demand Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G4</span>
+        <span class="brand-text">
+          <span class="brand-title">Hotel Pricing &amp; Demand</span>
+          <span class="brand-sub">Group 4 · IIM Rohtak · DA Term II</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="pricing.html">Pricing &amp; Seasonality</a></li>
+        <li><a href="cancellations.html">Cancellations &amp; Channels</a></li>
+        <li><a href="simulator.html" aria-current="page">Price Simulator</a></li>
+        <li><a href="team.html">Team &amp; Report</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <div class="page-header">
+      <div class="container page-header-row">
+        <div>
+          <h1>2016 Price &amp; Revenue Simulator</h1>
+          <p class="page-lead">
+            Test uniform price shifts against Group 4's modelled sensitivity (+1.2% est. revenue at +10% price) and Excel Solver seasonal optimization (+2.3% est. revenue).
+          </p>
+        </div>
+        <span class="meta-pill"><span class="dot dot-sage"></span>Modelled estimates · not guaranteed</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-asym">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Uniform Price Sensitivity (City Hotel, 2016)</h3>
+            <span class="panel-sub">Calibrated to +10% price → +1.2% est. revenue</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Uniform Price Change</span>
+              <span class="tabular" id="priceChangeVal">+10%</span>
+            </div>
+            <input type="range" id="priceSlider" min="-20" max="25" step="1" value="10" />
+            <div class="control-help">Applies the same percentage rate adjustment across every date.</div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Assumed Price Elasticity (Demand Reaction)</span>
+              <span class="tabular" id="elasticityVal">−0.80</span>
+            </div>
+            <input type="range" id="elasticitySlider" min="-1.5" max="-0.2" step="0.05" value="-0.80" />
+            <div class="control-help">Calibrated default (−0.80) matches Group 4's +10% → +1.2% revenue benchmark.</div>
+          </div>
+
+          <div class="grid-2" style="margin-top:24px;">
+            <div class="sim-result">
+              <div class="kpi-name">Est. Revenue Change</div>
+              <div class="sim-result-big" id="simRevChange">+1.2%</div>
+              <div class="kpi-note" id="simDemandNote">Est. demand change: −8.0%</div>
+            </div>
+            <div class="sim-result">
+              <div class="kpi-name">New City Hotel ADR</div>
+              <div class="sim-result-big" id="simNewAdr">€117.70</div>
+              <div class="kpi-note">Base City Hotel ADR: €107.00</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="resetSimBtn">Reset to Group 4 Benchmark (+10%)</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Model Comparison (2016)</h3>
+            <span class="panel-sub">Uniform vs. Seasonal Solver</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="optCompareChart"></canvas>
+          </div>
+          <p style="margin-top:16px; font-size:13.5px;">
+            Excel Solver assigns a different optimal price per season — raising rates during peak demand and lowering them off-season — nearly doubling the modelled uplift compared to a flat price shift.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="callout callout-warn">
+          <strong>Important modeling note:</strong> Price elasticity (how demand reacts to price changes) is an assumption in this model. Both <strong>+1.2%</strong> (uniform sensitivity) and <strong>+2.3%</strong> (Excel Solver seasonal rates) are modelled estimates, not guaranteed results — test revised rates on limited dates before rolling them out widely.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Group 4</strong> · Hotel Pricing &amp; Demand Analysis · IIM Rohtak</div>
+      <nav class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="cancellations.html">Cancellations</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const priceSlider = document.getElementById("priceSlider");
+    const elasticitySlider = document.getElementById("elasticitySlider");
+    const priceChangeVal = document.getElementById("priceChangeVal");
+    const elasticityVal = document.getElementById("elasticityVal");
+    const simRevChange = document.getElementById("simRevChange");
+    const simDemandNote = document.getElementById("simDemandNote");
+    const simNewAdr = document.getElementById("simNewAdr");
+    const BASE_ADR = 107;
+
+    const compareChart = new Chart(document.getElementById("optCompareChart"), {
+      type: "bar",
+      data: {
+        labels: ["Current Pricing", "Your Uniform Shift", "Excel Solver (Seasonal)"],
+        datasets: [{
+          label: "Est. Revenue Uplift (%)",
+          data: [0, 1.2, 2.3],
+          backgroundColor: ["#8E6B7D", "#D1247A", "#1E7F62"],
+          borderRadius: 6,
+          barPercentage: 0.56
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { label: (ctx) => `${ctx.raw >= 0 ? "+" : ""}${ctx.raw.toFixed(1)}% est. revenue` }
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: "rgba(30,45,60,0.08)" },
+            ticks: { callback: (v) => (v > 0 ? "+" : "") + v + "%" }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    function updateSim() {
+      const pPct = parseFloat(priceSlider.value);
+      const elast = parseFloat(elasticitySlider.value);
+      const pRatio = pPct / 100;
+      const dRatio = elast * pRatio;
+      const revRatio = (1 + pRatio) * (1 + dRatio) - 1;
+      const revPct = revRatio * 100;
+      const newAdr = BASE_ADR * (1 + pRatio);
+
+      priceChangeVal.textContent = `${pPct >= 0 ? "+" : ""}${pPct.toFixed(0)}%`;
+      elasticityVal.textContent = elast.toFixed(2);
+      simRevChange.textContent = `${revPct >= 0 ? "+" : ""}${revPct.toFixed(1)}%`;
+      simRevChange.style.color = revPct >= 0 ? "var(--sage)" : "oklch(0.45 0.14 35)";
+      simDemandNote.textContent = `Est. demand change: ${dRatio * 100 >= 0 ? "+" : ""}${(dRatio * 100).toFixed(1)}%`;
+      simNewAdr.textContent = `€${newAdr.toFixed(2)}`;
+
+      compareChart.data.datasets[0].data[1] = Number(revPct.toFixed(1));
+      compareChart.update();
+    }
+
+    priceSlider.addEventListener("input", updateSim);
+    elasticitySlider.addEventListener("input", updateSim);
+    document.getElementById("resetSimBtn").addEventListener("click", () => {
+      priceSlider.value = 10;
+      elasticitySlider.value = -0.80;
+      updateSim();
+    });
+    updateSim();
+  </script>
+</body>
+</html>

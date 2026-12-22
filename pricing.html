@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing &amp; Seasonality — Hotel Pricing &amp; Demand Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G4</span>
+        <span class="brand-text">
+          <span class="brand-title">Hotel Pricing &amp; Demand</span>
+          <span class="brand-sub">Group 4 · IIM Rohtak · DA Term II</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="pricing.html" aria-current="page">Pricing &amp; Seasonality</a></li>
+        <li><a href="cancellations.html">Cancellations &amp; Channels</a></li>
+        <li><a href="simulator.html">Price Simulator</a></li>
+        <li><a href="team.html">Team &amp; Report</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <div class="page-header">
+      <div class="container page-header-row">
+        <div>
+          <h1>Pricing &amp; Seasonality</h1>
+          <p class="page-lead">
+            The Resort Hotel experiences a €124 seasonal ADR swing — more than triple the City Hotel's €37 spread. Each property demands its own pricing calendar.
+          </p>
+        </div>
+        <span class="meta-pill"><span class="dot dot-terracotta"></span>Highest ADR month: €146 (August)</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Monthly ADR Spread by Hotel</h3>
+            <span class="panel-sub">Axis: €0 – €200</span>
+          </div>
+          <div class="range-row">
+            <div class="range-meta">
+              <strong>Resort Hotel · Algarve</strong>
+              <span class="tabular" style="font-weight:700; color: oklch(0.45 0.14 35);">€50 – €174 (€124 spread)</span>
+            </div>
+            <div class="range-track" aria-label="Resort Hotel ADR range from 50 to 174 euros">
+              <div class="range-fill range-fill-terracotta" style="left: 25%; width: 62%;"></div>
+            </div>
+            <div class="range-axis"><span>€0</span><span>€50</span><span>€100</span><span>€150</span><span>€200</span></div>
+          </div>
+
+          <div class="range-row">
+            <div class="range-meta">
+              <strong>City Hotel · Lisbon</strong>
+              <span class="tabular" style="font-weight:700; color: var(--teal);">€85 – €122 (€37 spread)</span>
+            </div>
+            <div class="range-track" aria-label="City Hotel ADR range from 85 to 122 euros">
+              <div class="range-fill range-fill-teal" style="left: 42.5%; width: 18.5%;"></div>
+            </div>
+            <div class="range-axis"><span>€0</span><span>€50</span><span>€100</span><span>€150</span><span>€200</span></div>
+          </div>
+
+          <div class="callout callout-warn" style="margin-top:20px;">
+            <strong>August Peak (€146 combined ADR):</strong> Algarve summer leisure demand pushes Resort rates up dramatically, while off-season months drop toward €50.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Min vs. Average vs. Max ADR (€)</h3>
+            <span class="panel-sub">Direct property comparison</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="adrCompareChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <h2>City Hotel vs. Resort Hotel Gap Matrix</h2>
+          <p>Exact differences measured as City minus Resort across core operating metrics.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Definition</th>
+                <th class="num">City Hotel (Lisbon)</th>
+                <th class="num">Resort Hotel (Algarve)</th>
+                <th class="num">Gap (City − Resort)</th>
+                <th>Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Average Daily Rate (ADR)</strong></td>
+                <td>Mean room revenue per occupied night</td>
+                <td class="num">€107</td>
+                <td class="num">€97</td>
+                <td class="num"><strong>+€10</strong></td>
+                <td><span class="tag tag-teal">Higher baseline rate</span></td>
+              </tr>
+              <tr>
+                <td><strong>ADR Seasonal Spread</strong></td>
+                <td>Max minus min monthly ADR</td>
+                <td class="num">€37 (€85–€122)</td>
+                <td class="num">€124 (€50–€174)</td>
+                <td class="num"><strong>−€87</strong></td>
+                <td><span class="tag tag-terracotta">Resort highly seasonal</span></td>
+              </tr>
+              <tr>
+                <td><strong>Cancellation Rate</strong></td>
+                <td>Share of total bookings cancelled</td>
+                <td class="num">41.8%</td>
+                <td class="num">27.8%</td>
+                <td class="num"><strong>+14.0 pts</strong></td>
+                <td><span class="tag tag-terracotta">City needs tighter risk rules</span></td>
+              </tr>
+              <tr>
+                <td><strong>Average Stay Length</strong></td>
+                <td>Nights per reservation</td>
+                <td class="num">2.9 nights</td>
+                <td class="num">4.1 nights</td>
+                <td class="num"><strong>−1.2 nights</strong></td>
+                <td><span class="tag tag-sage">Resort attracts longer stays</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Recommended Seasonal Pricing Calendars</h2>
+          <p>Why a single flat rate across both properties leaves revenue on the table.</p>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>City Hotel · Lisbon</h3>
+            <p style="margin-top:10px;">
+              Steady urban demand supports a narrow €85–€122 band. Focus on rate discipline during peak weekdays/conferences and pair pricing with cancellation safeguards on high-risk channels.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Resort Hotel · Algarve</h3>
+            <p style="margin-top:10px;">
+              Deep leisure seasonality requires aggressive dynamic pricing: capture premium yield in July–August (up toward €174) while using off-season value offers (closer to €50–€70) to sustain occupancy and longer 4+ night stays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Group 4</strong> · Hotel Pricing &amp; Demand Analysis · IIM Rohtak</div>
+      <nav class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="cancellations.html">Cancellations</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    new Chart(document.getElementById("adrCompareChart"), {
+      type: "bar",
+      data: {
+        labels: ["Low Month ADR", "Overall Avg ADR", "Peak Month ADR"],
+        datasets: [
+          {
+            label: "City Hotel (Lisbon)",
+            data: [85, 107, 122],
+            backgroundColor: "#C81D77",
+            borderRadius: 5
+          },
+          {
+            label: "Resort Hotel (Algarve)",
+            data: [50, 97, 174],
+            backgroundColor: "#F25764",
+            borderRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: { label: (ctx) => `${ctx.dataset.label}: €${ctx.raw}` }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 200,
+            grid: { color: "rgba(30,45,60,0.08)" },
+            ticks: { callback: (v) => "€" + v }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

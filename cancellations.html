@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cancellations &amp; Channels — Hotel Pricing &amp; Demand Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">G4</span>
+        <span class="brand-text">
+          <span class="brand-title">Hotel Pricing &amp; Demand</span>
+          <span class="brand-sub">Group 4 · IIM Rohtak · DA Term II</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="pricing.html">Pricing &amp; Seasonality</a></li>
+        <li><a href="cancellations.html" aria-current="page">Cancellations &amp; Channels</a></li>
+        <li><a href="simulator.html">Price Simulator</a></li>
+        <li><a href="team.html">Team &amp; Report</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="fade-in">
+    <div class="page-header">
+      <div class="container page-header-row">
+        <div>
+          <h1>Cancellations &amp; Booking Channels</h1>
+          <p class="page-lead">
+            44,198 of 119,208 bookings (37.1%) were cancelled. Risk concentrates sharply in long lead times, intermediary channels, and group segments.
+          </p>
+        </div>
+        <span class="meta-pill"><span class="dot dot-terracotta"></span>Portfolio average: 37.1%</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Cancellation Rate by Risk Factor</h3>
+            <span class="panel-sub">Compared to 37.1% portfolio average</span>
+          </div>
+          <div class="chart-box chart-box-tall">
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Booking Channel Reliance</h3>
+            <span class="panel-sub">Share of total reservation volume</span>
+          </div>
+          <div class="chart-box chart-box-tall">
+            <canvas id="channelMixChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <h2>Where Bookings Are Lost</h2>
+          <p>Key drivers identified from Group 4's cross-channel and segment analysis.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk Dimension</th>
+                <th>Observed Segment</th>
+                <th class="num">Cancellation Rate</th>
+                <th class="num">vs. Portfolio Avg (37.1%)</th>
+                <th>Recommended Test</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lead Time (Short)</strong></td>
+                <td>0–7 days ahead</td>
+                <td class="num">9.6%</td>
+                <td class="num">−27.5 pts</td>
+                <td><span class="tag tag-sage">Low risk — flexible terms</span></td>
+              </tr>
+              <tr>
+                <td><strong>Lead Time (Long)</strong></td>
+                <td>More than 1 year ahead</td>
+                <td class="num">67.7%</td>
+                <td class="num">+30.6 pts</td>
+                <td><span class="tag tag-terracotta">Test refundable deposits</span></td>
+              </tr>
+              <tr>
+                <td><strong>Booking Channel</strong></td>
+                <td>Travel agents &amp; tour operators (~82% of volume)</td>
+                <td class="num">~41%</td>
+                <td class="num">~+3.9 pts</td>
+                <td><span class="tag tag-terracotta">Monitor &amp; rebalance mix</span></td>
+              </tr>
+              <tr>
+                <td><strong>Booking Channel</strong></td>
+                <td>Direct bookings</td>
+                <td class="num">17.5%</td>
+                <td class="num">−19.6 pts</td>
+                <td><span class="tag tag-sage">Incentivize direct growth</span></td>
+              </tr>
+              <tr>
+                <td><strong>Customer Segment</strong></td>
+                <td>Group bookings</td>
+                <td class="num">~61%</td>
+                <td class="num">~+23.9 pts</td>
+                <td><span class="tag tag-terracotta">Tiered deposit milestones</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout">
+          <strong>Takeaway for revenue managers:</strong> Test deposits specifically on long-lead (&gt;1 year) and group reservations while investing in direct-booking incentives — every point shifted from ~41% intermediary cancellation to 17.5% direct cancellation meaningfully stabilizes realized revenue.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Group 4</strong> · Hotel Pricing &amp; Demand Analysis · IIM Rohtak</div>
+      <nav class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="team.html">Team</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    new Chart(document.getElementById("riskChart"), {
+      type: "bar",
+      data: {
+        labels: ["0–7 Days Lead", "Direct Channel", "Portfolio Avg", "Agents & TO", "Group Segment", ">1 Year Lead"],
+        datasets: [{
+          label: "Cancellation Rate (%)",
+          data: [9.6, 17.5, 37.1, 41, 61, 67.7],
+          backgroundColor: ["#1E7F62", "#1E7F62", "#8E6B7D", "#F25764", "#D1247A", "#9B1056"],
+          borderRadius: 5,
+          barPercentage: 0.62
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { label: (ctx) => `${ctx.raw}% cancellation rate` }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 80,
+            grid: { color: "rgba(30,45,60,0.08)" },
+            ticks: { callback: (v) => v + "%" }
+          },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("channelMixChart"), {
+      type: "doughnut",
+      data: {
+        labels: ["Travel Agents & Tour Operators (~82%)", "Direct & Other Channels (~18%)"],
+        datasets: [{
+          data: [82, 18],
+          backgroundColor: ["#D1247A", "#1E7F62"],
+          borderColor: "#FFFFFF",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: "58%",
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: { label: (ctx) => `${ctx.raw}% of bookings` }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
